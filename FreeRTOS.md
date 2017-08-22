@@ -23,3 +23,13 @@ The scheduler in a Real Time Operating System (RTOS) is designed to provide a pr
 Priority range is [0, **configMAX_PRIORITIES**). Low priority numbers denote low priority tasks. The idle task has priority zero (**tskIDLE_PRIORITY**).
 
 FreeRTOS picks the task of **highest priority** to run, if several tasks shares the same priority, **round robin** schema is used.
+
+## IDLE task
+The idle task is responsible for freeing memory allocated by the RTOS to tasks that have since been deleted. It is therefore **important** in applications that make use of the vTaskDelete() function to ensure the idle task is not starved of processing time.
+
+## Co-Routine
+The benefit of a co-routines lower RAM usage  
+Co-routines are scheduled by repeated calls to vCoRoutineSchedule(). The best place to call vCoRoutineSchedule() is from the idle task hook  
+[Cooperative multitasking](https://en.wikipedia.org/wiki/Cooperative_multitasking)
+
+

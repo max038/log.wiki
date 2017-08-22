@@ -1,4 +1,7 @@
+I use this page for my notes for FreeRTOS
+
 # FreeRTOS Links
+* [How FreeRTOS Works](http://www.freertos.org/implementation/main.html)
 * [Web Site](http://www.freertos.org/index.html)
 * [Coding Style](http://www.freertos.org/FreeRTOS-Coding-Standard-and-Style-Guide.html)
 
@@ -7,5 +10,16 @@ The scheduler in a Real Time Operating System (RTOS) is designed to provide a pr
 
 * _[qinghui]_ Is there any scheduler for RTOS that is not **deterministic**? 
 
+# Tasks
+## FreeRTOS's Task States
+* **Runing**: currently utilising the processor
+* **Ready**: in run queue, but not currently occupy the processor
+* **Blocked**: not in run queue, normally have a 'timeout' period
+* **Suspended**: like *Blocked* state except it can not be woke up by event, this can be done by vTaskSuspend()/xTaskResume()
 
+![task state transitions](http://www.freertos.org/tskstate.gif)
 
+## FreeRTOS's Task Priorities
+Priority range is [0, **configMAX_PRIORITIES**). Low priority numbers denote low priority tasks. The idle task has priority zero (**tskIDLE_PRIORITY**).
+
+FreeRTOS picks the task of **highest priority** to run, if several tasks shares the same priority, **round robin** schema is used.

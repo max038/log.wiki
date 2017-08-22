@@ -32,4 +32,14 @@ The benefit of a co-routines lower RAM usage
 Co-routines are scheduled by repeated calls to vCoRoutineSchedule(). The best place to call vCoRoutineSchedule() is from the idle task hook  
 [Cooperative multitasking](https://en.wikipedia.org/wiki/Cooperative_multitasking)
 
+# Queue
+![queue example](http://www.freertos.org/queue_animation.gif)
+FreeRTOS Queue is "Messages are sent through queues by **copy**", and this implementation is naturally suited for use in a memory protected environment.  
+If more than one task block on the same queue then the task with the highest priority will be the task that is unblocked first.(wake up highest priority 1st)
 
+# Binay/Counting Semaphore (no priority inheritance)
+# Mutex (priority inheritance)
+
+# Stack Overflow Protection
+* It is likely that the stack will reach its greatest (deepest) value **after the RTOS kernel has swapped the task out of the Running state** because this is when the stack will contain the task context. At this point the RTOS kernel can check that the processor stack pointer remains within the valid stack space. 
+* When a task is first created its **stack is filled with a known value**. When swapping a task out of the Running state the RTOS kernel can check the last 16 bytes within the valid stack range to ensure that these known values have not been overwritten by the task or interrupt activity.

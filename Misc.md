@@ -7,3 +7,8 @@
 ```C
 (unsigned long)(&((type *)0)->member)
 ```
+Example:
+```C
+#define list_entry(ptr, type, member) \
+	((type *)((char *)(ptr)-(unsigned long)(&((type *)0)->member)))
+```

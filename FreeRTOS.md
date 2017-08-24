@@ -72,7 +72,7 @@ xTaskCreate(prvTaskLed3, "LED3", configMINIMAL_STACK_SIZE, (void *) NULL, ( (tsk
 	4. `pxCurrentTCB = pxNewTCB` if priority higher
 	5. put this task to `pxReadyTasksLists[ configMAX_PRIORITIES ]`, into the slot of linked list that indexed by priority
 
-## `vTaskStartScheduler`
+## Start Scheduler
 1. Create *IDLE* task
 2. Create *timer* task if enabled
 3. Raise BASEPRI to `configMAX_SYSCALL_INTERRUPT_PRIORITY`, Interrupts are turned off (实际没有完全关中断，只是关了一定优先级下的中断) here, to ensure a tick does not occur before or during the call to xPortStartScheduler(). The stacks of the created tasks contain a status word with interrupts switched on so interrupts will automatically get re-enabled when the first task starts to run.
@@ -83,6 +83,22 @@ xTaskCreate(prvTaskLed3, "LED3", configMINIMAL_STACK_SIZE, (void *) NULL, ( (tsk
 		1. enable irq
 		2. svc 0: start the 1st task
 5. `vPortSVCHandler`
-	1. Use pxCurrentTCBConst to get the pxCurrentTCB address
-	2. restore context, with irq enabled basepri(0)
+	1. Use `pxCurrentTCBConst` to get the `pxCurrentTCB` address
+	2. restore context, with irq enabled `basepri(0)`
 
+## Sys Tick
+1. disable irq by mask basepri
+2. increase tick count
+	1. to see if unblocked any task, `pxDelayedTaskList` is in the order of their wake time, 
+	2. loop `pxDelayedTaskList` and put any unblocked task from blocked list to ready list,
+	3. if higher priority, mask context switch required,
+3. if a context switch is required, trigger PendSV to do the work
+4. enable irq by unmask basepri
+
+## PendSV
+1. save context
+2. call `vTaskSwitchContext` to pick highest priority task to `pxCurrentTCB`to pxCurrentTCB
+3. restore context
+
+## for Mutex and Semaphore
+Event list and Delay/Ready list

@@ -52,9 +52,9 @@ If more than one task block on the same queue then the task with the highest pri
 4. it then zero fill the **bss** segment
 5. `SystemInit` is called to initialize clock
 6. `__libc_init_array` is called to init some c lib
-7. enter C `main()`
+7. enter c `main()`
 
-## In `main()`
+## `main()`
 1. `NVIC_PriorityGroupConfig( NVIC_PriorityGroup_4 )`, in this case,  all priority bits are assigned as preemption priority bits.
 2. Creat tasks, e.g.  
 ```C

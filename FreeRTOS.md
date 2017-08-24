@@ -65,4 +65,24 @@ xTaskCreate(prvTaskLed3, "LED3", configMINIMAL_STACK_SIZE, (void *) NULL, ( (tsk
 ## Create task
 1. alloc **TCB** and **stack**
 2. initialize TCB variables:
-	1. test
+	1. task name
+	2. task priority
+	3. `pxPortInitialiseStack`: Simulate the stack frame as it would be created by a context switch interrupt.  
+	saved context is `|xPSR|PC|LR|R12,R3,R2,R1|R0|EXEC_RETURN|R11-R4|`
+	4. `pxCurrentTCB = pxNewTCB` if priority higher
+	5. put this task to `pxReadyTasksLists[ configMAX_PRIORITIES ]`, into the slot of linked list that indexed by priority
+
+## `vTaskStartScheduler`
+1. Create *IDLE* task
+2. Create *timer* task if enabled
+3. Raise BASEPRI to `configMAX_SYSCALL_INTERRUPT_PRIORITY`, Interrupts are turned off (实际没有完全关中断，只是关了一定优先级下的中断) here, to ensure a tick does not occur before or during the call to xPortStartScheduler(). The stacks of the created tasks contain a status word with interrupts switched on so interrupts will automatically get re-enabled when the first task starts to run.
+4. `xPortStartScheduler`
+	1. Make PendSV and SysTick the lowest priority interrupts.
+	2. Start the timer that generates the tick ISR. (Interrupts are disabled here already.)
+	3. `prvPortStartFirstTask`
+		1. enable irq
+		2. svc 0: start the 1st task
+5. `vPortSVCHandler`
+	1. Use pxCurrentTCBConst to get the pxCurrentTCB address
+	2. restore context, with irq enabled basepri(0)
+

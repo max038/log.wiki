@@ -104,4 +104,5 @@ struct i2c_driver_api {
 	}
 
 ```
-3. the init_func for each driver will be called during 1st task start
+3. the init_func for each driver will be called during 1st task start  
+(qinghui:也可在init_fn内设置api object)

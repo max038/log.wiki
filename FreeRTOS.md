@@ -33,7 +33,7 @@ Co-routines are scheduled by repeated calls to vCoRoutineSchedule(). The best pl
 [Cooperative multitasking](https://en.wikipedia.org/wiki/Cooperative_multitasking)
 
 # Queue
-![queue example](http://www.freertos.org/queue_animation.gif)
+![queue example](http://www.freertos.org/queue_animation.gif)  
 FreeRTOS Queue is "Messages are sent through queues by **copy**", and this implementation is naturally suited for use in a memory protected environment.  
 If more than one task block on the same queue then the task with the highest priority will be the task that is unblocked first.(wake up highest priority 1st)
 

@@ -54,3 +54,12 @@ Example:
 #define list_entry(ptr, type, member) \
 	((type *)((char *)(ptr)-(unsigned long)(&((type *)0)->member)))
 ```
+# MX25U12835F (128Mb (16MB))
+Program command is executed on bytes, word or page (256 Bytes) basis.
+* Byte Program Time is between 12us (Typ.) and 30us (Max.)
+* Page Program Time is between 1.2ms and 3ms
+* Program command can be suspended/resumed to perform a read. Suspend command shall be explicitly performed.
+Erase command is executed on sector (4 KB), block (32KB) or large block (64KB) or whole chip basis
+* Sector Erase Cycle Time is between 60ms and 200ms
+* Erase command can be suspended/resumed to perform a read. Suspend command shall be explicitly performed.
+Erase/Program Cycle is 100k cycles

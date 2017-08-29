@@ -106,3 +106,42 @@ struct i2c_driver_api {
 ```
 3. the init_func for each driver will be called during 1st task start  
 (qinghui:也可在init_fn内设置api object)
+# Code Analysis (Zephyr 1.5, cortex-m)
+## Boot 1 (assembly)
+1. entry point is `arch/arm/core/cortex_m/reset.S`, `__reset` function.
+2. mask irq by setting #_EXC_IRQ_DEFAULT_PRIO to **BASEPRI**
+3. switch to **PSP** instead of **MSP** during boot (why?)
+4. `b _PrepC` to jump to C enviroment
+## Boot 2 (C)
+1. if not XIP, relocate vector table
+2. zero `bss` section
+3. copy `data` section
+4. call `_Cstart` func
+	1. nano_init
+		1. NVIC set each irq priority to *_EXC_IRQ_DEFAULT_PRIO*
+		2. create idle thread with `_new_thread`, entry func is `_main`
+		3. `nanoArchInit`:
+			1. PSP -> MSP
+			2. system exceptions setup (priority and enable, PendSV(0xff), SVC(0x01))
+			3. fault init
+			4. cpu idle init
+	2. do `PRIMARY` level sys init
+	3. `_nano_fiber_swap`, switch to idle task, entry function is `_main`
+		1. irq_lock()
+		2. `_Swap()`: `arch/arm/core/swap.S`
+			1. store intlock key (BASEPRI) to current->basepri
+			2. `svc 0` -> `__svc` -> `__pendsv`, pendsv handles context switches
+5. if nanokernel, `_main()` runs in task context (kernel/nanokernel/nano_init.c)
+	1. do `SECONDARY` level sys init
+	2. do `NANOKERNEL` level sys init
+	3. do `APPLICATION` level sys init
+	4. calling `main()`
+6. if microkernel, `_main()` is replaced with the microkernel version (kernel/microkernel/k_init.c)
+	1. do `SECONDARY` level sys init
+	2. do `NANOKERNEL` level sys init
+	3. start `_k_server` fiber
+	3. do `MICROKERNEL` level sys init
+	4. start `_app_init` task by sending command `_APP_INIT` to `_k_server`, which starts all `EXE_GROUP` tasks
+	5. this init task enter `_k_kernel_idle()`, which means this is the idle task actually
+## Schedule Algrithm in PendSV
+The scheduling algorithm is simple: schedule the head of the runnable fibers list (_nanokernel.fiber). If there are no runnable fibers, then schedule the task (_nanokernel.task). The `_nanokernel.task` field will never be NULL.

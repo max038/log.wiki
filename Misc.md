@@ -2,7 +2,8 @@
 [link1](http://www.spongeliu.com/415.html)  
 * 辅助定义复杂的宏，避免引用的时候出错
 * 避免使用goto对程序流进行统一的控制
-* 避免空宏引起的warning  
+* 避免空宏引起的warning
+
 [link2](https://stackoverflow.com/questions/9495962/why-use-do-while-0-in-macro-definition)
 # doubly linked list
 [C code](http://isis.poly.edu/kulesh/stuff/src/list.tgz)

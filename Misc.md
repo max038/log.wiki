@@ -82,7 +82,7 @@ int clearBitsIthrough0(int num, int i) {
     return num & mask;
 }
 
-// To clear all bits from m (inc), n bits total:
+// To clear all bits from m (incl.), n bits total:
 int clearBits(int num, int m, int n) {
     int mask = ~(((1 << n) - 1) << m);
     return num & mask;

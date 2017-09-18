@@ -69,7 +69,7 @@ Erase command is executed on sector (4 KB), block (32KB) or large block (64KB) o
 * Erase command can be suspended/resumed to perform a read. Suspend command shall be explicitly performed.
 Erase/Program Cycle is 100k cycles
 # C Clear/Mask Bits
-```
+```C
 // To clear all bits from the most significant bit through i (inclusive), we do:
 int clearMSBthroughI(int num, int i) {
     int mask = (1 << i) - 1;

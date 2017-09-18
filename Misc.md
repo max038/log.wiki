@@ -89,6 +89,7 @@ int clearBits(int num, int m, int n) {
 }
 ```
 # C Malloc/Free Aligned Memory
+*uintptr_t*: In C99, it is defined as "an unsigned integer type with the property that any valid pointer to void can be converted to this type, then converted back to pointer to void, and the result will compare equal to the original pointer".
 ```C
 #include <stdlib.h>
 #include <stdint.h>	// required for uintptr_t

@@ -88,3 +88,37 @@ int clearBits(int num, int m, int n) {
     return num & mask;
 }
 ```
+# C Malloc/Free Aligned Memory
+```C
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <assert.h>
+
+#define ALIGN	(64)	// can also be 16, 32, 64, etc.
+
+void *malloc64(int n)
+{
+	void *mallocedMem = malloc(n + (ALIGN - 1) + sizeof(void *));
+	void *alignedMem = (void *)(((uintptr_t)mallocedMem + (ALIGN - 1) + sizeof(void *)) & ~(ALIGN - 1));
+	((void **)alignedMem)[-1] = mallocedMem;
+
+	printf("%s aligned: %p, actual:%p\n", __func__, alignedMem, mallocedMem);
+
+	return alignedMem;
+}
+
+void free64(void *p)
+{
+	printf("%s aligned: %p, actual:%p\n", __func__, p, ((void **)p)[-1]);
+	free(((void **)p)[-1]);
+}
+
+int main()
+{
+	void *p = malloc64(1025);
+	assert(p);
+	free64(p);
+	return 0;
+}
+```

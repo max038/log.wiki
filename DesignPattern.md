@@ -1,5 +1,5 @@
 # 设计模式所遵循的原则：
-* [单一职责原则(Single Responsibility Principle)](http://blog.csdn.net/zhengzhb/article/details/7278174)
+* [单一职责原则(Single Responsibility Principle)](http://blog.csdn.net/zhengzhb/article/details/7278174) 但是即便是经验丰富的程序员写出的程序，也会有违背这一原则的代码存在。为什么会出现这种现象呢？因为有职责扩散。所谓职责扩散，就是因为某种原因，职责P被分化为粒度更细的职责P1和P2。
 * [里氏替换原则(Liskov Substitution Principle)](http://blog.csdn.net/zhengzhb/article/details/7281833) 子类可以扩展父类的功能，但不能改变父类原有的功能
 * [依赖倒置原则(Dependence Inversion Principle)](http://blog.csdn.net/zhengzhb/article/details/7289269)  依赖倒置原则的核心就是要我们面向接口编程
 * [接口隔离原则(Interface Segregation Principle)](http://blog.csdn.net/zhengzhb/article/details/7296921) 客户端不应该依赖它不需要的接口；一个类对另一个类的依赖应该建立在最小的接口上

@@ -99,6 +99,8 @@ int clearBits(int num, int m, int n) {
 void *malloc64(int n)
 {
 	void *mallocedMem = malloc(n + (ALIGN - 1) + sizeof(void *));
+	if (!mallocedMem)
+		return NULL;
 	void *alignedMem = (void *)(((uintptr_t)mallocedMem + (ALIGN - 1) + sizeof(void *)) & ~(ALIGN - 1));
 	((void **)alignedMem)[-1] = mallocedMem;
 

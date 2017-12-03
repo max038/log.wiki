@@ -112,3 +112,31 @@ void free64(void *p)
 	free(((void **)p)[-1]);
 }
 ```
+# FLASH
+NOR reads slightly faster than NAND  
+NAND writes MUCH faster than NOR  
+NAND erases much faster than NOR (4msec vs. 5 sec)  
+Most writes must be preceded by an erase operation   
+NAND has smaller erase units for fewer erases in less time  
+NOR is memory mapped  
+NAND is I/O mapped   
+NOR is an XIP device  
+NAND is accessed in bursts of 512 bytes  
+NAND is available from 8MB to 128MB  
+NOR is available from 1MB to 16MB  
+32MB NAND is about half the size of 16MB NOR  
+NAND is better priced  
+NOR provides a good solution in low capacities 1MB to 4MB  
+NAND has more than 10 times the life span of NOR  
+All flash suffers from bit-flipping issues  
+NAND suffers more from bit-f  
+lipping and requires EDC/ECC  
+NAND usually has some bad blocks randomly scattered throughout  
+NOR has a standard memory interface  
+NAND is an I/O device and requires a relatively complicated driver for any operation  
+Using NAND requires bad block handling  
+Using NAND requires implementing Error Detection/Correction Code (EDC/ECC)  
+Reading from NOR requires no driver  
+Raw NAND has limited software support  
+* P/E cycle, Wear Leveling, write amplification (garbage collection caused)  
+* [NAND vs NOR](http://www.csd.uoc.gr/~hy428/reading/M-Systems_NANDvsNOR.pdf)
